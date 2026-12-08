@@ -1,0 +1,80 @@
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1b2333;
+  --muted: #5d6882;
+  --border: #d5dbe8;
+  --accent: #2f5bea;
+  --error: #c62828;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151c;
+    --card: #1b2030;
+    --text: #e8ecf6;
+    --muted: #9aa5bf;
+    --border: #2f374d;
+    --accent: #7b9bff;
+    --error: #ff8a80;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.emi {
+  max-width: 440px;
+  margin: 32px auto;
+  padding: 24px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.emi h1 { font-size: 1.3rem; margin: 0 0 20px; }
+
+.emi__form { display: grid; gap: 16px; }
+.emi__row { display: flex; gap: 8px; }
+.emi__row input { flex: 1; min-width: 0; }
+
+.field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+select { width: auto; }
+
+input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.field--error input { border-color: var(--error); }
+.field__error { margin: 6px 0 0; font-size: 0.8rem; color: var(--error); }
+
+.emi__result {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+}
+
+.stat { display: flex; justify-content: space-between; align-items: baseline; }
+.stat__label { color: var(--muted); font-size: 0.9rem; }
+.stat__value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat--big .stat__value { font-size: 1.6rem; color: var(--accent); }
+.emi__hint { margin: 0; color: var(--muted); font-size: 0.9rem; }
